@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>first program Js</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Olá, mundo!</h1>
+    <p>Já me livrei da maldição!</p>
+
+    <script>
+        var n1 = window.prompt("Digite um número:") // trata resposta como string
+        var n2 = window.prompt("Digite outro número:")
+        /*
+        var s = n1 + n2 
+        window.alert("A soma dos números é: " + s)
+        retorna os números em ordem ao invés de somar, pois o prompt retorna string
+        */
+        // number + number para adição
+        // string + string para concatenação
+
+        var s = Number.parseFloat(n1) + Number.parseFloat(n2) // converte para float e soma
+        window.alert(`A soma entre ${n1} e ${n2} é: ${s}`) // template string
+    </script>
+
+</body>
+</html>
