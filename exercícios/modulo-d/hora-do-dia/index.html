@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hora do Dia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0px;
+            padding: 0px;
+            background-color: #002f86;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        div#box {
+            background-color: white;
+            width: 60vw;
+            height: 400px;
+            margin: auto;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-items: center;
+        }
+
+        p#hora {
+            text-align: center;
+            font-size: 24px;
+            padding-top: 30px;
+        }
+
+        div#foto {
+            border-radius: 50%;
+            width: 260px;
+            height: 260px;
+            margin: auto;
+            background-color: #8d8d8d;
+            background-size: cover;
+            background-position: center;
+        }
+
+        p#creditos {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: white;
+            font-style: italic;
+        }
+    </style>
+
+</head>
+<body>
+    <h1 id="titulo">Hora do Dia</h1>
+    <div id="box">
+        <p id="hora">
+
+        </p>
+        <div id="foto">
+
+        </div>
+    </div>
+    <p id="creditos">Um oferecimento Jotinha Pressão</p>
+</body>
+
+<script>
+    var hour = new Date().getHours();
+    document.querySelector("#hora").innerHTML = `Agora são ${hour} horas.`
+
+    if (hour >= 0 && hour <= 5 || hour >= 18 && hour <= 23) {
+        document.body.style.backgroundColor = "#002f86";
+        document.querySelector("#titulo").style.color = "white";
+        document.querySelector("#foto").style.backgroundImage = "url('imagens/noite.jpg')";
+    } else if (hour >= 6 && hour < 12) {
+        document.body.style.backgroundColor = "#C2B280";
+        document.querySelector("#titulo").style.color = "black";
+        document.querySelector("#foto").style.backgroundImage = "url('imagens/manha.jpg')";
+        document.querySelector("#creditos").style.color = "black";
+    } else {
+        document.body.style.backgroundColor = "#FF8C00";
+        document.querySelector("#titulo").style.color = "black";
+        document.querySelector("#foto").style.backgroundImage = "url('imagens/tarde.jpg')";
+        document.querySelector("#creditos").style.color = "black";
+    }
+</script>
+</html>

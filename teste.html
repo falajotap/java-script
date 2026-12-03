@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #1e1e1e; /* Cor de fundo da área de trabalho */
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #relogio {
+      font-size: 6rem;
+      font-weight: bold;
+      color: rgb(194, 178, 128); /* Cor areia */
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px 40px;
+      border-radius: 16px;
+      border: 1px solid rgba(194, 178, 128, 0.3);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="relogio">00:00:00</div>
+
+  <script>
+    function atualizarRelogio() {
+      const agora = new Date();
+      const hora = agora.toLocaleTimeString('pt-BR');
+      document.getElementById('relogio').textContent = hora;
+    }
+
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio(); // Executa imediatamente ao abrir
+  </script>
+
+</body>
+</html>
