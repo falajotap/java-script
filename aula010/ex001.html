@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos DOM</title>
+
+    <style>
+        div#area {
+            background-color: #2b5000;
+            color: white;
+            width: 400px;
+            height: 200px;
+            line-height: 200px;
+            text-align: center;
+            font-size: 40px;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        div#area:hover {
+            background-color: #00502b;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div id="area" onclick="clicar()" onmouseenter="entrar()" onmouseout="sair()">
+
+
+        Interaja...
+    </div>
+
+    <script>
+        /*  var a = window.document.getElementById('area');
+            a.addEventListener('click', clicar);
+            a.addEventListener('mouseenter', entrar);
+            a.addEventListener('mouseout', sair);       */
+
+        function clicar() {
+            var a = window.document.getElementById('area');
+            a.innerText = 'Clicou!'
+            a.style.backgroundColor = 'rgb(0, 80, 80)'
+            a.style.transition = '0.5s'
+        }
+
+        function entrar() {
+            var a = window.document.getElementById('area');
+            a.innerText = 'Clique!'
+            a.style.backgroundColor = '#00502b';
+            a.style.transition = '0.5s';
+        }
+
+        function sair() {
+            var a = window.document.getElementById('area');
+            a.innerText = 'Interaja...'
+            a.style.backgroundColor = '#2b5000';
+            a.style.transition = '0.5s';
+        }
+    </script>
+</body>
+</html>
